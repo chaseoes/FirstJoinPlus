@@ -21,6 +21,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.FireworkMeta;
+import org.bukkit.inventory.meta.ItemMeta;
 
 public class Utilities {
 
@@ -29,7 +30,6 @@ public class Utilities {
     public HashSet<String> invincible = new HashSet<String>();
 
     private Utilities() {
-
     }
 
     public static Utilities getUtilities() {
@@ -45,7 +45,7 @@ public class Utilities {
     }
 
     public int getUniquePlayerCount() {
-        return new File(plugin.getServer().getWorldContainer(),plugin.getServer().getWorlds().get(0).getName() + "/players/").list().length;
+        return new File(plugin.getServer().getWorldContainer(), plugin.getServer().getWorlds().get(0).getName() + "/players/").list().length;
     }
 
     public Location getFirstJoinLocation() {
@@ -77,6 +77,11 @@ public class Utilities {
 
                     if (itemValues.length > 2) {
                         i = new ItemStack(i.getType(), i.getAmount(), (short) Integer.parseInt(itemValues[2]));
+                    }
+                    if (itemValues.length > 3) {
+                        ItemMeta im = i.getItemMeta();
+                        im.setDisplayName(replaceColors(itemValues[3]));
+                        i.setItemMeta(im);
                     }
 
                     player.getInventory().addItem(i);
@@ -188,4 +193,10 @@ public class Utilities {
         return "N/A";
     }
 
+    public static String replaceColors(String s) {
+        if (s == null) {
+            return null;
+        }
+        return s.replaceAll("(&([a-fk-or0-9]))", "\u00A7$2");
+    }
 }
