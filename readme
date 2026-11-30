@@ -2,6 +2,9 @@ FirstJoinKit
 https://github.com/SapphireLamp/FirstJoinKit/
 v3.0.0
 First pull request.
+Remove support for GeoIPTools (use the variables %player_city% and %player_country%).
+Remove support for Metrics.
+Remove support for Updater.
 
 FirstJoinPlus
 http://dev.bukkit.org/server-mods/firstjoinplus/

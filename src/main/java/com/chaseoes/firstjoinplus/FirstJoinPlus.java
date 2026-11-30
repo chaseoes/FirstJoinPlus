@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
-// import net.gravitydevelopment.updater.Updater;
-
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -14,9 +12,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-
-// import uk.org.whoami.geoip.GeoIPLookup;
-// import uk.org.whoami.geoip.GeoIPTools;
 
 import com.chaseoes.firstjoinplus.utilities.Utilities;
 
@@ -51,16 +46,6 @@ public class FirstJoinPlus extends JavaPlugin {
             getLogger().log(Level.SEVERE, "Your configuration was outdated, so we attempted to generate a new one for you.");
         }
 
-        // if (getConfig().getBoolean("settings.allow-automatic-updating")) {
-        //     new Updater(this, 37766, getFile(), Updater.UpdateType.DEFAULT, true);
-        // }
-
-        // try {
-        //     Metrics metrics = new Metrics(this);
-        //     metrics.start();
-        // } catch (IOException e) {
-        //     // Failed to submit!
-        // }
     }
 
     public void onDisable() {
@@ -138,13 +123,5 @@ public class FirstJoinPlus extends JavaPlugin {
         cs.sendMessage(Utilities.formatCommandResponse("Unknown command. Type " + ChatColor.AQUA + "/fjp help" + ChatColor.GRAY + " for help."));
         return true;
     }
-
-    // public GeoIPLookup getGeoIPLookup() {
-    //     Plugin pl = getServer().getPluginManager().getPlugin("GeoIPTools");
-    //     if (pl != null) {
-    //         return ((GeoIPTools) pl).getGeoIPLookup();
-    //     }
-    //     return null;
-    // }
 
 }
