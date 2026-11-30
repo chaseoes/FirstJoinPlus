@@ -12,7 +12,7 @@
 	<url>${plugin.url}</url>
 
 	<properties>
-		<plugin.version>2.4.1</plugin.version>
+		<plugin.version>3.0.0</plugin.version>
 		<plugin.name>FirstJoinKit</plugin.name>
 		<plugin.name.lower>firstjoinkit</plugin.name.lower>
 
@@ -25,7 +25,7 @@
 	</properties>
 
 	<build>
-		<finalName>${project.name}</finalName>
+		<finalName>${project.name}-${plugin.version}</finalName>
 		<plugins>
             <!-- <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -36,7 +36,7 @@
                     <target>17</target>
                 </configuration>
             </plugin> -->
-			<plugin>
+			<!-- <plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-shade-plugin</artifactId>
 				<version>2.2</version>
@@ -50,14 +50,14 @@
 							<minimizeJar>false</minimizeJar>
 							<artifactSet>
 								<includes>
-									<!-- <include>net.gravitydevelopment.updater:updater</include> -->
+									<include>net.gravitydevelopment.updater:updater</include>
 									<include>org.mcstats.bukkit:metrics</include>
 								</includes>
 							</artifactSet>
 						</configuration>
 					</execution>
 				</executions>
-			</plugin>
+			</plugin> -->
 		</plugins>
 		<resources>
 			<resource>
